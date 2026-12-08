@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work — Nahidul Islam Rahan</title>
+<meta name="description" content="Selected work by Nahidul Islam Rahan: ads, edits and motion that sell.">
+<meta name="theme-color" content="#EEE5D4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- 3D goo button: Venom Button by exteestudio (MIT). See collab/LICENSE -->
+</head>
+<body>
+
+<div id="loader" aria-hidden="true"><span class="rec">● REC</span> <span id="loaderTime">00:00:00:00</span></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="dot"></i></div>
+
+<header id="nav">
+  <a class="nav-name" href="/">nahidul islam rahan</a>
+  <nav aria-label="Main">
+    <a href="/work" aria-current="page">Work</a>
+    <a href="/process">Process</a>
+    <a href="/about">About</a>
+    <a href="/ebook">Ebook</a>
+    <a class="nav-cta" href="/contact">Let’s talk</a>
+  </nav>
+</header>
+
+<main id="top" class="page page-work">
+
+  <section class="sec" id="work">
+    <header class="sec-head">
+      <p class="label">01 — Selected work</p>
+      <h2 class="split"><span data-split>Work that sells.</span></h2>
+    </header>
+    <div class="rail-wrap" id="longWrap">
+      <div class="rail-bar"><h3>Long-form</h3><div class="arrows"><button type="button" data-rail="longRail" data-dir="-1" aria-label="Previous">←</button><button type="button" data-rail="longRail" data-dir="1" aria-label="Next">→</button></div></div>
+      <div class="rail long" id="longRail"></div>
+    </div>
+    <div class="rail-wrap" id="shortWrap" hidden>
+      <div class="rail-bar"><h3>Shorts &amp; Reels</h3><div class="arrows"><button type="button" data-rail="shortRail" data-dir="-1" aria-label="Previous">←</button><button type="button" data-rail="shortRail" data-dir="1" aria-label="Next">→</button></div></div>
+      <div class="rail short" id="shortRail"></div>
+    </div>
+    <a class="btn btn-line more" id="moreWork" href="#" target="_blank" rel="noopener" hidden>See more work</a>
+  </section>
+
+  <footer class="foot page-foot"><span id="year"></span> Nahidul Islam Rahan.</footer>
+
+
+</main>
+
+<!-- Floating 3D goo button: CSS pill first, WebGL iframe loads later -->
+<div id="collab" aria-label="Let’s collab on WhatsApp">
+  <iframe id="collabFrame" title="" aria-hidden="true" tabindex="-1" hidden></iframe>
+  <a id="collabLink" class="collab-pill" href="#" target="_blank" rel="noopener">let’s collab</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

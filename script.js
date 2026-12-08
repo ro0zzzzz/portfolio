@@ -59,37 +59,38 @@ $$("[data-split]").forEach(el => {
   el.innerHTML = t.split(" ").map(w => `<span class="w">${[...w].map(c => `<span class="ch" aria-hidden="true">${c}</span>`).join("")}</span>`).join(" ");
 });
 
-/* ===== render content ===== */
-$("#tagline").textContent = CONTENT.tagline;
-$("#idRole").textContent = CONTENT.role;
-$("#idMeta").textContent = CONTENT.idMeta;
-$("#strapText").textContent = CONTENT.strapText.repeat(6);
-$("#tools").innerHTML = CONTENT.tools.map(t => `<li>${t}</li>`).join("");
+/* ===== render content (each page only has some of these parts) ===== */
+const set = (s, f) => { const e = $(s); if (e) f(e); };
+set("#tagline", e => e.textContent = CONTENT.tagline);
+set("#idRole", e => e.textContent = CONTENT.role);
+set("#idMeta", e => e.textContent = CONTENT.idMeta);
+set("#strapText", e => e.textContent = CONTENT.strapText.repeat(6));
+set("#tools", e => e.innerHTML = CONTENT.tools.map(t => `<li>${t}</li>`).join(""));
 const skillHtml = CONTENT.skills.map(s => `<span>${s}</span>`).join("");
-$("#strip").innerHTML = skillHtml + skillHtml + skillHtml + skillHtml;
-$("#steps").innerHTML = CONTENT.steps.map(s => `<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join("");
-$("#startProject").href = waUrl; $("#startProject").target = "_blank"; $("#startProject").rel = "noopener";
-$("#collabLink").href = waUrl;
-$("#emailLink").href = "mailto:" + CONTENT.email; $("#emailLink").textContent = CONTENT.email;
-$("#waLink").href = waUrl; $("#waLink").textContent = "+" + CONTENT.whatsapp;
-$("#socials").innerHTML = CONTENT.socials.map(s => `<li><a href="${s[1]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s[2]}"/></svg>${s[0]}</a></li>`).join("");
-$("#year").textContent = "© " + new Date().getFullYear();
-$("#copyEmail").addEventListener("click", async e => {
+set("#strip", e => e.innerHTML = skillHtml + skillHtml + skillHtml + skillHtml);
+set("#steps", e => e.innerHTML = CONTENT.steps.map(s => `<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join(""));
+set("#startProject", e => { e.href = waUrl; e.target = "_blank"; e.rel = "noopener"; });
+set("#collabLink", e => e.href = waUrl);
+set("#emailLink", e => { e.href = "mailto:" + CONTENT.email; e.textContent = CONTENT.email; });
+set("#waLink", e => { e.href = waUrl; e.textContent = "+" + CONTENT.whatsapp; });
+set("#socials", e => e.innerHTML = CONTENT.socials.map(s => `<li><a href="${s[1]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s[2]}"/></svg>${s[0]}</a></li>`).join(""));
+set("#year", e => e.textContent = "© " + new Date().getFullYear());
+set("#copyEmail", b => b.addEventListener("click", async e => {
   try { await navigator.clipboard.writeText(CONTENT.email); } catch (_) {
     const r = document.createRange(); r.selectNodeContents($("#emailLink")); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand("copy");
   }
   e.target.textContent = "Copied"; setTimeout(() => e.target.textContent = "Copy", 1500);
-});
+}));
 
 /* ===== work rails (Google Drive) ===== */
 function rail(id, ids, wrapId, offset) {
-  if (!ids.length) return;
+  if (!ids.length || !$(id)) return;
   $(wrapId).hidden = false;
   $(id).innerHTML = ids.map((v, i) => `<button type="button" class="vcard" data-id="${v}" aria-label="Play Project ${pad(i + 1 + offset)}"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=${v}&sz=w800" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span><span class="vt">Project ${pad(i + 1 + offset)}</span></button>`).join("");
 }
 rail("#longRail", CONTENT.work.long, "#longWrap", 0);
 rail("#shortRail", CONTENT.work.short, "#shortWrap", CONTENT.work.long.length);
-if (CONTENT.work.folder) { const m = $("#moreWork"); m.href = CONTENT.work.folder; m.hidden = false; }
+if (CONTENT.work.folder) set("#moreWork", m => { m.href = CONTENT.work.folder; m.hidden = false; });
 document.addEventListener("click", e => {
   const c = e.target.closest(".vcard");
   if (c && !c.classList.contains("playing")) {
@@ -108,6 +109,7 @@ function onScroll() {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   $("#progress").style.setProperty("--p", max > 0 ? y / max : 0);
   nav.classList.toggle("hide", y > lastY && y > 120); lastY = y;
+  if (!stage) return;
   const r = stage.getBoundingClientRect(), vh = innerHeight;
   tl.style.setProperty("--t", reduce ? 1 : clamp((vh - r.top) / (vh * .75), 0, 1));
   const p = clamp((vh * .85 - r.top) / (vh * .9), 0, 1);
@@ -141,6 +143,7 @@ if (fine && !reduce) {
 /* ===== hanging ID card (Verlet rope) ===== */
 (function () {
   const box = $("#lanyard"), card = $("#idcard"), shape = $("#strapShape"), center = $("#strapPath");
+  if (!box) return;
   const N = 12, G = .55, DAMP = .982, MAXV = 16;
   let seg, ax, cw, ch, pts, drag = null, running = false, started = false;
   const rope = () => seg * N;
@@ -214,7 +217,8 @@ if (fine && !reduce) {
 
 /* ===== superhero mask reveal ===== */
 (function () {
-  const f = $("#reveal"); let tx = 0, ty = 0, x = 0, y = 0, r = 0, tr = 0, pressed = false, on = false;
+  const f = $("#reveal"); if (!f) return;
+  let tx = 0, ty = 0, x = 0, y = 0, r = 0, tr = 0, pressed = false, on = false;
   const rect = () => f.getBoundingClientRect();
   const set = e => { const b = rect(); tx = e.clientX - b.left; ty = e.clientY - b.top; };
   const radius = () => rect().width * (pressed ? .32 : .2);
