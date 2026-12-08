@@ -118,6 +118,47 @@ function openImage(id) {
   box.querySelector("button").focus();
 }
 
+/* ===== process: editing workspace (monitor + timeline) ===== */
+const edUpdate = (function () {
+  if (!$("#timeline.editor")) return null;
+  const steps = CONTENT.steps, w = CONTENT.work;
+  const thumb = id => `https://drive.google.com/thumbnail?id=${id}&sz=w640`;
+  const frames = [w.long[0], w.long[1], w.long[2], w.long[3]].map((id, i) => id || w.designs[i] || w.long[0]);
+  const V1 = [[0, 22], [23, 47], [48, 76], [77, 100]];                 // one clip per process step
+  const V2 = [["Title", 2, 15], ["Captions", 24, 44], ["Motion GFX", 50, 73], ["CTA", 80, 97]];
+  const A1 = [["Voice-over", 0, 46], ["Voice-over", 48, 98]], A2 = [["Music bed", 0, 100]];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const wave = (amp) => {                                              // a fake but believable audio waveform
+    let d = ""; for (let x = 0; x < 300; x += 3) { const h = Math.max(2, (Math.sin(x / 17) * .35 + .65) * rnd() * amp); d += `M${x} ${20 - h / 2}v${h}`; }
+    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'><path d='${d}' stroke='%23EEE5D4' stroke-opacity='.75' stroke-width='1.6'/></svg>`).replace(/%2523/g, "%23")}")`;
+  };
+  const clip = (cls, a, b, label, extra = "") => `<i class="clip ${cls}" style="--l:${a}%;--w:${b - a}%;${extra.replace(/"/g, "&quot;")}"><em>${label}</em></i>`;
+  $("#laneV1").innerHTML = V1.map(([a, b], i) => clip("vid", a, b, steps[i][0], `--img:url('${thumb(frames[i])}')`)).join("");
+  $("#laneV2").innerHTML = V2.map(([t, a, b]) => clip("gfx", a, b, t)).join("");
+  $("#laneA1").innerHTML = A1.map(([t, a, b]) => clip("aud", a, b, t, `--wave:${wave(30)}`)).join("");
+  $("#laneA2").innerHTML = A2.map(([t, a, b]) => clip("aud bed", a, b, t, `--wave:${wave(16)}`)).join("");
+  $("#edRuler .ticks").innerHTML = [0, 10, 20, 30, 40, 50, 60].map(s => `<span style="--l:${s / 60 * 100}%">00:${pad(Math.floor(s / 60))}:${pad(s % 60)}</span>`).join("");
+  frames.forEach(id => { const i = new Image(); i.src = thumb(id); });  // preload monitor frames
+  const img = $("#monImg"), num = $("#monNum"), name = $("#monName"), tcs = [$("#edTc"), $("#edTcTop")];
+  const clips = $$("#timeline .clip"), ranges = clips.map(c => [parseFloat(c.style.getPropertyValue("--l")), parseFloat(c.style.getPropertyValue("--l")) + parseFloat(c.style.getPropertyValue("--w"))]);
+  let shown = -1;
+  const show = i => {
+    if (i === shown) return; shown = i;
+    img.classList.remove("in"); img.src = thumb(frames[i]); img.onload = () => img.classList.add("in");
+    num.textContent = pad(i + 1); name.textContent = steps[i][0];
+  };
+  show(0);
+  return p => {
+    const x = p * 100, f = Math.round(p * 60 * 30);                   // 60 s cut at 30 fps
+    const tc = `00:${pad(Math.floor(f / 1800))}:${pad(Math.floor(f / 30) % 60)}:${pad(f % 30)}`;
+    tcs.forEach(t => t.textContent = tc);
+    clips.forEach((c, i) => c.classList.toggle("on", p > 0 && x >= ranges[i][0] && x <= ranges[i][1]));
+    let idx = V1.findIndex(([a, b]) => x <= b); if (idx < 0) idx = V1.length - 1;
+    show(idx);
+    return idx;
+  };
+})();
+
 /* ===== scroll: nav, progress, timeline ===== */
 const nav = $("#nav"), stage = $(".timeline-stage"), tl = $("#timeline"), stepEls = $$("#steps li");
 let lastY = 0, tick = false;
@@ -131,7 +172,7 @@ function onScroll() {
   tl.style.setProperty("--t", reduce ? 1 : clamp((vh - r.top) / (vh * .75), 0, 1));
   const p = clamp((vh * .85 - r.top) / (vh * .9), 0, 1);
   tl.style.setProperty("--ph", p);
-  const idx = Math.min(stepEls.length - 1, Math.floor(p * stepEls.length));
+  const idx = edUpdate ? edUpdate(p) : Math.min(stepEls.length - 1, Math.floor(p * stepEls.length));
   stepEls.forEach((s, i) => s.classList.toggle("on", p > 0 && i <= idx));
 }
 addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
