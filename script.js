@@ -1,10 +1,10 @@
 /* ===== CONTENT: edit your details here ===== */
 const CONTENT = {
-  tagline: "I turn attention into customers through ads, edits and motion.",
+  tagline: "I turn attention into customers through Meta & Google Ads, edits and motion.",
   role: "DIGITAL MARKETER & VIDEO EDITOR",
   idMeta: "ID · 2026 · NR-01",
   strapText: "DIGITAL MARKETER, VIDEO EDITOR, GRAPHICS DESIGNER, META ADS SPECIALIST, GOOGLE ADS SPECIALIST & SEO SPECIALIST  •  NAHIDUL ISLAM RAHAN  •  ",
-  tools: ["Pr", "Ae", "Ps", "Ai", "Meta Ads", "CapCut"],
+  tools: ["pr", "ae", "ps", "ai", "meta", "gads", "capcut"],
   skills: ["Meta Ads", "Google Ads", "SEO", "Video Editing", "Motion Graphics", "Graphic Design"],
   steps: [
     ["Hook", "Find the one idea and the first three seconds that stop the scroll."],
@@ -45,12 +45,19 @@ const pad = n => String(n).padStart(2, "0");
 /* ===== loader ===== */
 (function () {
   const el = $("#loaderTime"), t0 = performance.now(), D = 900;
+  let done = false;
+  const finish = () => {                                       // runs once, by animation frame or by the timer below
+    if (done) return; done = true;
+    $("#loader").classList.add("done");
+    window.dispatchEvent(new Event("site-loaded"));
+  };
+  setTimeout(finish, D + 400);                                 // frames pause in background tabs: never leave the loader stuck
   (function tick(now) {
+    if (done) return;
     const e = Math.min(now - t0, D), f = Math.floor(e / 1000 * 30);
     el.textContent = `00:00:${pad(Math.floor(f / 30))}:${pad(f % 30)}`;
     if (e < D) return requestAnimationFrame(tick);
-    $("#loader").classList.add("done");
-    window.dispatchEvent(new Event("site-loaded"));
+    finish();
   })(t0);
 })();
 
@@ -67,7 +74,43 @@ set("#tagline", e => e.textContent = CONTENT.tagline);
 set("#idRole", e => e.textContent = CONTENT.role);
 set("#idMeta", e => e.textContent = CONTENT.idMeta);
 set("#strapText", e => e.textContent = CONTENT.strapText.repeat(6));
-set("#tools", e => e.innerHTML = CONTENT.tools.map(t => `<li>${t}</li>`).join(""));
+/* home: services + work teaser */
+const SERVICES = [
+  ["Meta Ads", "Facebook and Instagram campaigns that find buyers, not just likes.", "meta"],
+  ["Google Ads", "Search and YouTube ads that show up when people are ready to buy.", "gads"],
+  ["SEO", "Pages that rank and keep bringing free traffic.", ""],
+  ["Video Editing", "Reels, ads and long-form cut to hold attention.", "pr"],
+  ["Motion Graphics", "Titles, captions and animation that explain fast.", "ae"],
+  ["Graphic Design", "Posters, banners and brand visuals that look the part.", "ps"]
+];
+set("#services-list", e => e.innerHTML = SERVICES.map((s, i) => `<li><span class="svc-n">${pad(i + 1)}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join(""));
+set("#teaser", e => {
+  const w = CONTENT.work, pick = [[w.short[0], "short"], [w.long[0], "long"], [w.short[1], "short"]].filter(p => p[0]);
+  e.innerHTML = pick.map(([id, k], i) => `<a class="vcard t-${k}" href="/work" aria-label="See project ${pad(i + 1)} on the Work page"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=${id}&sz=w800" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span><span class="vt">Project ${pad(i + 1)}</span></a>`).join("");
+});
+
+/* 3D tool logos */
+const LOGOS = {
+  pr: ["Premiere Pro", `<b style="color:#9999FF">Pr</b>`, "#00005B"],
+  ae: ["After Effects", `<b style="color:#D291FF">Ae</b>`, "#00005B"],
+  ps: ["Photoshop", `<b style="color:#31A8FF">Ps</b>`, "#001E36"],
+  ai: ["Illustrator", `<b style="color:#FF9A00">Ai</b>`, "#330000"],
+  meta: ["Meta Ads", `<svg viewBox="0 0 40 28" aria-hidden="true"><defs><linearGradient id="lgMeta" x1="0" x2="1"><stop offset="0" stop-color="#0064E1"/><stop offset=".5" stop-color="#0073EE"/><stop offset="1" stop-color="#0082FB"/></linearGradient></defs><path d="M5 15c0-5.5 2.6-9 5.6-9 3.4 0 5.6 3.6 9.4 9.4S26 24 29.4 24c3 0 5.6-3.5 5.6-9s-2.6-9-5.6-9c-3.4 0-5.6 3.6-9.4 9.4S13.4 24 10.6 24C7.6 24 5 20.5 5 15z" fill="none" stroke="url(#lgMeta)" stroke-width="4.2" stroke-linecap="round"/></svg>`, "#ffffff"],
+  gads: ["Google Ads", `<svg viewBox="0 0 48 48" aria-hidden="true"><line x1="25" y1="11" x2="37" y2="33" stroke="#4285F4" stroke-width="10" stroke-linecap="round"/><line x1="25" y1="11" x2="18" y2="24" stroke="#FBBC04" stroke-width="10" stroke-linecap="round"/><circle cx="13.5" cy="33.5" r="6" fill="#34A853"/></svg>`, "#ffffff"],
+  capcut: ["CapCut", `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14h20l8 6v14H18l-8-6z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M10 14l28 20M38 20L10 28" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`, "#111111"]
+};
+set("#tools", e => e.innerHTML = CONTENT.tools.filter(t => LOGOS[t]).map((t, i) => {
+  const [name, mark, bg] = LOGOS[t];
+  return `<li class="logo3d" style="--bg:${bg};--d:${i * .35}s" tabindex="0" aria-label="${name}"><span class="lg-face">${mark}</span><span class="lg-name">${name}</span></li>`;
+}).join(""));
+if (fine && !reduce) $$(".logo3d").forEach(el => {                  // tilt toward the pointer
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    el.style.setProperty("--rx", (-y * 30).toFixed(1) + "deg"); el.style.setProperty("--ry", (x * 34).toFixed(1) + "deg");
+    el.style.setProperty("--gx", (x * 100 + 50).toFixed(0) + "%"); el.style.setProperty("--gy", (y * 100 + 50).toFixed(0) + "%");
+  });
+  el.addEventListener("pointerleave", () => { el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); });
+});
 const skillHtml = CONTENT.skills.map(s => `<span>${s}</span>`).join("");
 set("#strip", e => e.innerHTML = skillHtml + skillHtml + skillHtml + skillHtml);
 set("#steps", e => e.innerHTML = CONTENT.steps.map(s => `<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join(""));
@@ -208,7 +251,11 @@ if (fine && !reduce) {
   function size() {
     const r = box.getBoundingClientRect(), cs = getComputedStyle(card);
     cw = parseFloat(cs.width); ch = parseFloat(cs.height);
-    seg = innerWidth < 900 ? 13 : 26; ax = r.width * .5;
+    const small = innerWidth < 900;
+    seg = small ? 13 : Math.max(10, Math.min(26, (r.height - ch - 80) / N));   // short screens: shorter strap so the card stays on screen
+    ax = r.width * .5;
+    box.style.setProperty("--grab-top", Math.round(seg * N + ch + 26) + "px");     // label always sits under the hanging card
+    if (small) box.style.height = Math.round(seg * N + ch + 60) + "px";
   }
   function init() {
     size();
@@ -334,5 +381,16 @@ if (fine && !reduce) {
     document.addEventListener("pointerleave", () => send({ t: "leave", x: -1, y: -1 }));
     addEventListener("resize", () => send({ t: "layout" }));
   };
-  addEventListener("site-loaded", () => setTimeout(start, 200), { once: true });
+  /* The WebGL button compiles heavy shaders on the page's own thread. Starting it during the first paint froze
+     the browser, so wait for the first scroll/move/touch (or 4 s), then for an idle moment. */
+  let begun = false;
+  const kick = () => {
+    if (begun) return; begun = true;
+    ["pointermove", "scroll", "touchstart", "keydown"].forEach(t => removeEventListener(t, kick));
+    (window.requestIdleCallback || (f => setTimeout(f, 300)))(start, { timeout: 1500 });
+  };
+  addEventListener("site-loaded", () => {
+    setTimeout(() => ["pointermove", "scroll", "touchstart", "keydown"].forEach(t => addEventListener(t, kick, { passive: true })), 1200);
+    setTimeout(kick, 4000);
+  }, { once: true });
 })();
