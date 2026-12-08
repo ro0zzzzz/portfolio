@@ -12,11 +12,13 @@ const CONTENT = {
     ["Edit & motion", "Cut, animate and design the creative to hold attention."],
     ["Launch & improve", "Run the ads, read the numbers, keep what works."]
   ],
-  /* Google Drive file IDs. Move an ID from "long" to "short" for a vertical video. */
+  /* Google Drive file IDs (files must be shared "anyone with the link").
+     long = horizontal videos, short = vertical reels, designs = banners & posters. */
   work: {
-    long: ["1qvlpXC8zcUZBMwvl6Tm0Elt8LxAck37L","1sC6U8vwwO-K9ZJ5SzEsh1HWU2xJSMJ1x","1zjvAzB7FhibofOqspr6TR7RB0Qr7E1F1","1uHsTAedBP2OLg4JE7PVilNH0KM-EYTgB","1O3yuBEjZEm5nFW6q9_poOsTaqbd2omx4","1TLmfWI13vpViz_781ynukwQVUZ1dAUj4","1EnSsbzz4fhmGjfum1a_6yV-zs353RRz8","1UGOuE_Jz8tIfA6nTacw4oVL1qTUUKlOY","1xb4yywe3842g6d5HDlh8nZ08xjFnS5TW","17AGXgV1YMsRkN5AOW_9GvblzTGlo15a8","1fc3xD1Dh95oeQ9LEwcaUMeHEclggFKNJ","1YhYE4Jq7ucxWCNDDedMBzMng3iNZmDE-","17Cd0CPmwKNxmTP-Hg-FGYasBz3rorWLs","1DSzzvlIZwPkR3BQR4PSByMkq5sdoFXrV","1cUt1Xt0fXXUmwH4Xmfq0XawaZogbnOmp"],
-    short: [],
-    folder: "https://drive.google.com/drive/folders/1nmUDiMaCM-13S1c_MLpXLha5_V88xk4G"
+    long: ["1zjvAzB7FhibofOqspr6TR7RB0Qr7E1F1","1DSzzvlIZwPkR3BQR4PSByMkq5sdoFXrV","1OklGo0tVFntSZiZU9bo_8ngGhD0e-mYe","1ltReFtQRkf-74IvnULZsZaax34HPjDWL","1cUt1Xt0fXXUmwH4Xmfq0XawaZogbnOmp","1JX1Ym_bfOVX4D4oyyCrX2c_OiPg0_ObC"],
+    short: ["1gdHPj_7kHYZ6b9UU2uQ0qL8KTP6E2DSE","1_KqYEz8yTGJOyTyk9BSYHxmf_lUuOMlq","1dwOtCF3aDIRX_uhGbHnsLHqyW5suE7W4","1YEpWcoUWxN-5DLyYmckjWtRaN6tWg47x","1CF2pIYOAu08LMcXVentbDutlzjxanRo-","17ym1e2UZN5l6bxWxP9XT1lNpKVvSWVNP","1RLud4D118V1DPEP2eS-S1GawBNczv-_n","1EMD2W0hgX69h_-t_hHJu5TdfGF6Fvbse"],
+    designs: ["1uHsTAedBP2OLg4JE7PVilNH0KM-EYTgB","1O3yuBEjZEm5nFW6q9_poOsTaqbd2omx4","1YhYE4Jq7ucxWCNDDedMBzMng3iNZmDE-","1fc3xD1Dh95oeQ9LEwcaUMeHEclggFKNJ","1sC6U8vwwO-K9ZJ5SzEsh1HWU2xJSMJ1x","1UGOuE_Jz8tIfA6nTacw4oVL1qTUUKlOY","1xb4yywe3842g6d5HDlh8nZ08xjFnS5TW","17AGXgV1YMsRkN5AOW_9GvblzTGlo15a8","1EnSsbzz4fhmGjfum1a_6yV-zs353RRz8"],
+    folder: "https://drive.google.com/drive/folders/1eInPoz2yWke_mI3LtfkR4jNAWIcFByCV"
   },
   email: "rahanul052@gmail.com",
   whatsapp: "8801871554448",
@@ -83,16 +85,19 @@ set("#copyEmail", b => b.addEventListener("click", async e => {
 }));
 
 /* ===== work rails (Google Drive) ===== */
-function rail(id, ids, wrapId, offset) {
-  if (!ids.length || !$(id)) return;
+function rail(id, ids, wrapId, offset, word = "Project", act = "Play") {
+  if (!ids || !ids.length || !$(id)) return;
   $(wrapId).hidden = false;
-  $(id).innerHTML = ids.map((v, i) => `<button type="button" class="vcard" data-id="${v}" aria-label="Play Project ${pad(i + 1 + offset)}"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=${v}&sz=w800" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span><span class="vt">Project ${pad(i + 1 + offset)}</span></button>`).join("");
+  const img = act === "Play" ? "" : " is-image";
+  $(id).innerHTML = ids.map((v, i) => `<button type="button" class="vcard${img}" data-id="${v}" aria-label="${act} ${word} ${pad(i + 1 + offset)}"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=${v}&sz=w800" alt="" loading="lazy" onerror="this.remove()">${img ? "" : '<span class="play"></span>'}<span class="vt">${word} ${pad(i + 1 + offset)}</span></button>`).join("");
 }
 rail("#longRail", CONTENT.work.long, "#longWrap", 0);
 rail("#shortRail", CONTENT.work.short, "#shortWrap", CONTENT.work.long.length);
+rail("#designRail", CONTENT.work.designs, "#designWrap", 0, "Design", "Open");
 if (CONTENT.work.folder) set("#moreWork", m => { m.href = CONTENT.work.folder; m.hidden = false; });
 document.addEventListener("click", e => {
   const c = e.target.closest(".vcard");
+  if (c && c.classList.contains("is-image")) { openImage(c.dataset.id); return; }
   if (c && !c.classList.contains("playing")) {
     c.classList.add("playing");
     c.insertAdjacentHTML("beforeend", `<iframe src="https://drive.google.com/file/d/${c.dataset.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="Project video"></iframe>`);
@@ -100,6 +105,18 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-rail]");
   if (b) { const r = document.getElementById(b.dataset.rail); r.scrollBy({ left: r.clientWidth * .9 * b.dataset.dir, behavior: "smooth" }); }
 });
+
+/* banners & posters open full size */
+function openImage(id) {
+  const box = document.createElement("div");
+  box.className = "lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Design preview");
+  box.innerHTML = `<img src="https://drive.google.com/thumbnail?id=${id}&sz=w2000" alt="Design preview"><button type="button" aria-label="Close">✕</button>`;
+  const close = () => { box.classList.remove("open"); setTimeout(() => box.remove(), 250); removeEventListener("keydown", esc); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  box.addEventListener("click", close); addEventListener("keydown", esc);
+  document.body.appendChild(box); requestAnimationFrame(() => box.classList.add("open"));
+  box.querySelector("button").focus();
+}
 
 /* ===== scroll: nav, progress, timeline ===== */
 const nav = $("#nav"), stage = $(".timeline-stage"), tl = $("#timeline"), stepEls = $$("#steps li");
@@ -240,23 +257,21 @@ if (fine && !reduce) {
 (function () {
   const wrap = $("#collab"), fr = $("#collabFrame"), pill = $("#collabLink");
   pill.textContent = CONTENT.collabLabel;
-  const skip = !fine || reduce || innerWidth < 760;
   const q = new URLSearchParams(location.search).get("3d");      // ?3d=1 forces the 3D button, ?3d=0 turns it off
-  try { localStorage.removeItem("collab-slow"); } catch (_) {}   // clear the old permanent flag from the first version
-  let slow = false; try { slow = sessionStorage.getItem("collab-slow") === "1"; } catch (_) {}
-  if (q === "1") slow = false;
-  if (skip || slow || q === "0") return;
+  try { localStorage.removeItem("collab-slow"); sessionStorage.removeItem("collab-slow"); } catch (_) {}
+  if (q === "0" || (reduce && q !== "1")) return;               // desktop and mobile both get the 3D button
   const send = m => fr.contentWindow && fr.contentWindow.postMessage(Object.assign({ venom: "ptr" }, m), "*");
   const rel = e => { const b = fr.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top, pt: e.pointerType || "mouse" }; };
-  const fallback = () => { wrap.classList.remove("live"); pill.removeAttribute("style"); fr.remove(); try { sessionStorage.setItem("collab-slow", "1"); } catch (_) {} };
-  function speedTest() {
+  const fallback = () => { wrap.classList.remove("live"); pill.removeAttribute("style"); fr.remove(); };   // this page only
+  function speedTest(tries) {
     setTimeout(() => {                                          // let the shaders warm up first
+      if (document.hidden) return speedTest(tries);            // a background tab is always slow: measure when visible
       const t = []; let last = performance.now();
       (function f(now) {
         t.push(now - last); last = now;
         if (t.length < 40) return requestAnimationFrame(f);
         const m = t.slice(1).sort((a, b) => a - b), med = m[Math.floor(m.length / 2)];
-        if (med > 34) fallback();                               // under about 30 fps: use the light CSS pill
+        if (med > 55) { if (tries > 0) speedTest(tries - 1); else fallback(); }   // under about 18 fps twice: light CSS pill
       })(last);
     }, 2500);
   }
@@ -266,7 +281,7 @@ if (fine && !reduce) {
     addEventListener("message", e => {
       if (e.source !== fr.contentWindow || !e.data || !e.data.venom) return;
       const d = e.data;
-      if (d.venom === "ready") { clearTimeout(bail); wrap.classList.add("live"); send({ t: "layout" }); speedTest(); }
+      if (d.venom === "ready") { clearTimeout(bail); wrap.classList.add("live"); send({ t: "layout" }); speedTest(1); }
       if (d.venom === "layout") {                              // put the real link exactly over the 3D pill
         pill.style.setProperty("--cx", d.cx + "px"); pill.style.setProperty("--cy", (d.cy - d.hh) + "px");
         pill.style.setProperty("--cb", "auto"); pill.style.setProperty("--cw2", d.hw * 2 + "px"); pill.style.setProperty("--ch2", d.hh * 2 + "px");
@@ -278,5 +293,5 @@ if (fine && !reduce) {
     document.addEventListener("pointerleave", () => send({ t: "leave", x: -1, y: -1 }));
     addEventListener("resize", () => send({ t: "layout" }));
   };
-  addEventListener("site-loaded", () => setTimeout(() => (window.requestIdleCallback || setTimeout)(start), 3500), { once: true });
+  addEventListener("site-loaded", () => setTimeout(start, 200), { once: true });
 })();
