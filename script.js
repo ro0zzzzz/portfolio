@@ -1,16 +1,16 @@
 /* ===== CONTENT: edit your details here ===== */
 const CONTENT = {
-  tagline: "I turn attention into customers through Meta & Google Ads, edits and motion.",
+  tagline: "Ads people actually stop for. I plan, edit and run Meta & Google campaigns that turn that attention into customers.",
   role: "DIGITAL MARKETER & VIDEO EDITOR",
   idMeta: "ID · 2026 · NR-01",
   strapText: "DIGITAL MARKETER, VIDEO EDITOR, GRAPHICS DESIGNER, META ADS SPECIALIST, GOOGLE ADS SPECIALIST & SEO SPECIALIST  •  NAHIDUL ISLAM RAHAN  •  ",
   tools: ["pr", "ae", "ps", "ai", "meta", "gads", "capcut"],
   skills: ["Meta Ads", "Google Ads", "SEO", "Video Editing", "Motion Graphics", "Graphic Design"],
   steps: [
-    ["Hook", "Find the one idea and the first three seconds that stop the scroll."],
-    ["Strategy", "Pick the audience, offer and platform before touching the timeline."],
-    ["Edit & motion", "Cut, animate and design the creative to hold attention."],
-    ["Launch & improve", "Run the ads, read the numbers, keep what works."]
+    ["Hook", "Find the one idea and the first 3 seconds that make people stop scrolling."],
+    ["Strategy", "Pick the audience, the offer and the platform before a single frame is cut."],
+    ["Edit & motion", "Cut, animate and design the creative so people watch to the end."],
+    ["Launch & improve", "Run the ads, read the numbers, cut what doesn’t sell and scale what does."]
   ],
   /* Google Drive file IDs (files must be shared "anyone with the link").
      long = horizontal videos, short = vertical reels, designs = banners & posters. */
@@ -76,12 +76,12 @@ set("#idMeta", e => e.textContent = CONTENT.idMeta);
 set("#strapText", e => e.textContent = CONTENT.strapText.repeat(6));
 /* home: services + work teaser */
 const SERVICES = [
-  ["Meta Ads", "Facebook and Instagram campaigns that find buyers, not just likes.", "meta"],
-  ["Google Ads", "Search and YouTube ads that show up when people are ready to buy.", "gads"],
-  ["SEO", "Pages that rank and keep bringing free traffic.", ""],
-  ["Video Editing", "Reels, ads and long-form cut to hold attention.", "pr"],
-  ["Motion Graphics", "Titles, captions and animation that explain fast.", "ae"],
-  ["Graphic Design", "Posters, banners and brand visuals that look the part.", "ps"]
+  ["Meta Ads", "Facebook and Instagram campaigns aimed at buyers, not likes. Targeting, creative and testing in one place."],
+  ["Google Ads", "Show up on Search and YouTube at the exact moment people look for what you sell."],
+  ["SEO", "Pages that rank, so customers keep finding you without you paying for every click."],
+  ["Video Editing", "Reels, ads and long-form cut so the first 3 seconds earn the next 30."],
+  ["Motion Graphics", "Titles, captions and animation that make your offer clear in seconds."],
+  ["Graphic Design", "Posters, banners and brand visuals that make you look like a brand people trust."]
 ];
 set("#services-list", e => e.innerHTML = SERVICES.map((s, i) => `<li><span class="svc-n">${pad(i + 1)}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join(""));
 set("#teaser", e => {
