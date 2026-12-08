@@ -206,4 +206,50 @@ h2 [data-split]{display:inline-block}
 @media (max-width:520px){.reader{gap:12px;margin-top:30px}.reader img{border-radius:3px}}
 #nav nav a{white-space:nowrap}
 @media (max-width:420px){#nav nav{gap:0}#nav nav a{padding:8px 8px}}
+
+/* ===== banners & posters rail + image viewer ===== */
+.design .vcard{flex-basis:calc((100% - 32px)/3.2);aspect-ratio:4/5;background:#E3D8C2}
+.vcard.is-image::after{background:linear-gradient(transparent 70%,rgba(10,32,22,.6))}
+.lightbox{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:rgba(14,36,26,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s;cursor:zoom-out}
+.lightbox.open{opacity:1}
+.lightbox img{width:auto;height:auto;max-width:min(92vw,1400px);max-height:86svh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.45);object-fit:contain}
+.lightbox button{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;background:var(--cream);color:var(--ink);font-size:20px}
+@media (max-width:900px){.design .vcard{flex-basis:62%}}
+
+/* ===== hover effects on every section ===== */
+.vcard,.steps li,.pills li,.tools li,.badge,.book,.contact-card,.reveal,.timeline,.row,.reader img{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .25s,color .25s,border-color .25s,opacity .4s}
+.vcard img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){
+  .vcard:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(29,74,53,.28)}
+  .vcard:hover img{transform:scale(1.06)}
+  .vcard.playing:hover{transform:none}.vcard.playing:hover img{transform:none}
+  .steps li:hover{opacity:1;border-color:var(--accent);transform:translateY(-4px)}
+  .pills li:hover{background:var(--ink);color:var(--cream);border-color:var(--ink);transform:translateY(-2px)}
+  .tools li:hover{background:var(--accent);color:var(--cream)}
+  .badge:hover{border-color:var(--ink)}
+  .contact-card:hover{box-shadow:0 30px 70px rgba(29,74,53,.3);transform:translateY(-4px)}
+  .row:hover{border-top-color:rgba(242,70,46,.6)}
+  .reveal:hover{box-shadow:0 34px 70px rgba(29,74,53,.28)}
+  .timeline:hover{box-shadow:0 40px 80px rgba(29,74,53,.35)}
+  .book:hover{transform:translateY(-6px)}
+  .reader img:hover{box-shadow:0 20px 50px rgba(29,74,53,.25)}
+}
+/* touch screens get a quick press effect instead of hover */
+@media (hover:none){
+  .vcard:active,.book:active{transform:scale(.97)}
+  .pills li:active,.steps li:active{transform:scale(.97)}
+}
+
+/* ===== mobile polish ===== */
+html,body{overflow-x:clip}
+@media (max-width:520px){
+  .page > .sec:first-child{padding-top:calc(var(--sec) + 56px)}
+  .vcard{border-radius:14px}
+  .short .vcard{flex-basis:58%}
+  .design .vcard{flex-basis:72%}
+  .play{width:52px;height:52px;margin:-26px}
+  .vt{font-size:14px;left:12px;bottom:10px}
+  .row{flex-wrap:wrap}
+  .socials a{padding:9px 14px;font-size:13px}
+}
 @media (max-width:360px){#nav nav a{padding:7px 6px;font-size:12px}}
