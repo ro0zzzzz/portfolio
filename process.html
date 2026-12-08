@@ -37,13 +37,33 @@
       <h2 class="split"><span data-split>How a campaign</span> <span data-split>comes together.</span></h2>
     </header>
     <div class="timeline-stage">
-      <div class="timeline" id="timeline" aria-hidden="true">
-        <div class="tl-ruler"></div>
-        <div class="tl-row"><b>V2</b><i style="--l:8%;--w:22%"></i><i style="--l:44%;--w:30%"></i></div>
-        <div class="tl-row"><b>V1</b><i style="--l:0%;--w:34%"></i><i style="--l:36%;--w:26%"></i><i style="--l:64%;--w:34%"></i></div>
-        <div class="tl-row a"><b>A1</b><i style="--l:0%;--w:58%"></i><i style="--l:60%;--w:38%"></i></div>
-        <div class="tl-row a"><b>A2</b><i style="--l:14%;--w:40%"></i><i style="--l:70%;--w:20%"></i></div>
-        <div class="playhead" id="playhead"></div>
+      <div class="timeline editor" id="timeline" aria-hidden="true">
+        <div class="ed-head">
+          <span class="ed-dots"><i></i><i></i><i></i></span>
+          <span class="ed-title">campaign_final_v3.prproj</span>
+          <span class="ed-tc" id="edTcTop">00:00:00:00</span>
+        </div>
+        <div class="monitor">
+          <div class="mon-screen">
+            <img id="monImg" alt="" loading="lazy">
+            <span class="mon-safe"></span>
+            <span class="mon-step"><b id="monNum">01</b> <span id="monName">Hook</span></span>
+            <span class="mon-res">1080p · 30 fps</span>
+          </div>
+          <div class="mon-bar">
+            <span class="ed-tc" id="edTc">00:00:00:00</span>
+            <span class="mon-ctrl"><i class="c-prev"></i><i class="c-play"></i><i class="c-next"></i></span>
+            <span class="mon-dur">00:01:00:00</span>
+          </div>
+        </div>
+        <div class="ed-tl">
+          <div class="ed-ruler" id="edRuler"><span class="th"></span><span class="ticks"></span></div>
+          <div class="trk v"><span class="th"><b>V2</b><i class="ic-eye"></i></span><span class="lane" id="laneV2"></span></div>
+          <div class="trk v main"><span class="th"><b>V1</b><i class="ic-eye"></i></span><span class="lane" id="laneV1"></span></div>
+          <div class="trk a"><span class="th"><b>A1</b><i class="ic-m">M</i></span><span class="lane" id="laneA1"></span></div>
+          <div class="trk a"><span class="th"><b>A2</b><i class="ic-m">M</i></span><span class="lane" id="laneA2"></span></div>
+          <div class="ed-ph" id="playhead"><span></span></div>
+        </div>
       </div>
     </div>
     <ol class="steps" id="steps"></ol>
