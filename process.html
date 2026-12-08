@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Process — Nahidul Islam Rahan</title>
+<meta name="description" content="How Nahidul Islam Rahan builds a campaign: hook, strategy, edit and motion, launch and improve.">
+<meta name="theme-color" content="#EEE5D4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- 3D goo button: Venom Button by exteestudio (MIT). See collab/LICENSE -->
+</head>
+<body>
+
+<div id="loader" aria-hidden="true"><span class="rec">● REC</span> <span id="loaderTime">00:00:00:00</span></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="dot"></i></div>
+
+<header id="nav">
+  <a class="nav-name" href="/">nahidul islam rahan</a>
+  <nav aria-label="Main">
+    <a href="/work">Work</a>
+    <a href="/process" aria-current="page">Process</a>
+    <a href="/about">About</a>
+    <a href="/ebook">Ebook</a>
+    <a class="nav-cta" href="/contact">Let’s talk</a>
+  </nav>
+</header>
+
+<main id="top" class="page page-process">
+
+  <section class="sec" id="process">
+    <header class="sec-head">
+      <p class="label">02 — Process</p>
+      <h2 class="split"><span data-split>How a campaign</span> <span data-split>comes together.</span></h2>
+    </header>
+    <div class="timeline-stage">
+      <div class="timeline" id="timeline" aria-hidden="true">
+        <div class="tl-ruler"></div>
+        <div class="tl-row"><b>V2</b><i style="--l:8%;--w:22%"></i><i style="--l:44%;--w:30%"></i></div>
+        <div class="tl-row"><b>V1</b><i style="--l:0%;--w:34%"></i><i style="--l:36%;--w:26%"></i><i style="--l:64%;--w:34%"></i></div>
+        <div class="tl-row a"><b>A1</b><i style="--l:0%;--w:58%"></i><i style="--l:60%;--w:38%"></i></div>
+        <div class="tl-row a"><b>A2</b><i style="--l:14%;--w:40%"></i><i style="--l:70%;--w:20%"></i></div>
+        <div class="playhead" id="playhead"></div>
+      </div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <footer class="foot page-foot"><span id="year"></span> Nahidul Islam Rahan.</footer>
+
+
+</main>
+
+<!-- Floating 3D goo button: CSS pill first, WebGL iframe loads later -->
+<div id="collab" aria-label="Let’s collab on WhatsApp">
+  <iframe id="collabFrame" title="" aria-hidden="true" tabindex="-1" hidden></iframe>
+  <a id="collabLink" class="collab-pill" href="#" target="_blank" rel="noopener">let’s collab</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
