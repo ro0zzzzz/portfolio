@@ -70,6 +70,24 @@ const sfx = (function () {
   return { reel: () => on && play.reel(), on: () => on };
 })();
 
+/* ===== collab button hides after 1s without activity, comes back on touch/scroll ===== */
+(function () {
+  const c = $("#collab");
+  if (!c) return;
+  let t = 0, hover = false;
+  const hide = () => { if (!hover) c.classList.add("idle"); };
+  const wake = () => { c.classList.remove("idle"); clearTimeout(t); t = setTimeout(hide, 1000); };
+  ["pointermove", "pointerdown", "touchstart", "scroll", "wheel", "keydown"].forEach(ev => addEventListener(ev, wake, { passive: true }));
+  const pill = $("#collabLink");
+  if (pill) {
+    pill.addEventListener("pointerenter", () => { hover = true; c.classList.remove("idle"); });
+    pill.addEventListener("pointerleave", () => { hover = false; wake(); });
+    pill.addEventListener("focus", () => { hover = true; c.classList.remove("idle"); });
+    pill.addEventListener("blur", () => { hover = false; wake(); });
+  }
+  wake();
+})();
+
 /* ===== scroll-driven film strip showreel ===== */
 (function () {
   const track = $("#filmTrack"), sec = $("#reel");

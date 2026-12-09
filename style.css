@@ -444,6 +444,11 @@ i.live::after{content:"";position:absolute;inset:0;border-radius:50%;background:
 .brief .avail{margin-bottom:18px}
 .sec-sub{font-size:clamp(18px,1.6vw,21px);color:var(--body);max-width:620px;margin-top:16px}
 
+/* collab button idles out */
+#collab{transition:opacity .45s,visibility .45s}
+#collab.idle{opacity:0;visibility:hidden}
+#collab.idle .collab-pill{pointer-events:none}
+
 /* sound toggle */
 #soundBtn{position:fixed;z-index:65;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border-radius:999px;font:500 13px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;background:rgba(238,229,212,.82);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(29,74,53,.1)}
 #soundBtn:hover{border-color:var(--ink)}
