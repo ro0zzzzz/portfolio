@@ -358,6 +358,7 @@ const I18N = (function () {
     "Free guides": "ফ্রি গাইড", "that win clients.": "যা ক্লায়েন্ট এনে দেয়।", "05 — Ebook": "05 — ই-বুক",
     "Bangla · 70 pages · Free": "বাংলা · ৭০ পৃষ্ঠা · ফ্রি", "← Ebook": "← ই-বুক", "Download PDF": "PDF ডাউনলোড", "Open PDF": "PDF খুলুন",
     "Ask Rahan": "রাহানকে জিজ্ঞেস করুন", "instant answers": "সাথে সাথে উত্তর",
+    "Menu": "মেনু", "Pages": "পেজ", "Settings": "সেটিংস", "Language": "ভাষা", "Theme": "থিম", "Sound": "সাউন্ড",
     "e.g. Dhaka Threads": "যেমন: ঢাকা থ্রেডস", "Type a question…": "প্রশ্ন লিখুন…", "What do you sell, and who buys it?": "আপনি কী বিক্রি করেন, আর কারা কেনে?"
   };
   const MONTHS = { January: "জানুয়ারি", February: "ফেব্রুয়ারি", March: "মার্চ", April: "এপ্রিল", May: "মে", June: "জুন", July: "জুলাই", August: "আগস্ট", September: "সেপ্টেম্বর", October: "অক্টোবর", November: "নভেম্বর", December: "ডিসেম্বর" };
@@ -460,6 +461,50 @@ const theme = {
   night.addEventListener("click", () => theme.set(!theme.night));
   addEventListener("langchange", paint); addEventListener("themechange", paint);
   dock.prepend(lang, night); paint();
+})();
+/* ===== phone sidebar: corner menu button opens a drawer with pages + settings ===== */
+(function () {
+  const nav = $("#nav"); if (!nav) return;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.id = "menuBtn"; btn.setAttribute("aria-label", "Menu"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "drawer");
+  btn.innerHTML = `<span aria-hidden="true"><i></i><i></i><i></i></span>`;
+  nav.appendChild(btn);
+  const shade = document.createElement("div"); shade.id = "drawerShade"; shade.hidden = true;
+  const dr = document.createElement("aside");
+  dr.id = "drawer"; dr.setAttribute("aria-label", "Menu"); dr.hidden = true;
+  const links = $$("#nav nav a").map(a => `<a href="${a.getAttribute("href")}"${a.getAttribute("aria-current") ? ' aria-current="page"' : ""} class="${a.classList.contains("nav-cta") ? "dr-cta" : ""}">${a.textContent}</a>`).join("");
+  dr.innerHTML = `
+    <header><b>nahidul islam rahan</b><button type="button" class="dr-x" aria-label="Close">✕</button></header>
+    <p class="dr-h">Pages</p>
+    <nav class="dr-links">${links}</nav>
+    <p class="dr-h">Settings</p>
+    <div class="dr-set">
+      <div class="dr-row" data-for="langBtn"><span>Language</span></div>
+      <div class="dr-row" data-for="nightBtn"><span>Theme</span></div>
+      <div class="dr-row" data-for="soundBtn"><span>Sound</span></div>
+    </div>`;
+  document.body.append(shade, dr);
+  const mq = matchMedia("(max-width:640px)");
+  const place = () => {                                   // buttons live in the drawer on phones, in the nav bar on bigger screens
+    ["langBtn", "nightBtn", "soundBtn"].forEach(id => {
+      const b = document.getElementById(id); if (!b) return;
+      if (mq.matches) $(`.dr-row[data-for="${id}"]`, dr).appendChild(b); else dock.appendChild(b);
+    });
+    if (!mq.matches) toggle(false);
+  };
+  let open = false;
+  function toggle(v) {
+    if (v === open) return; open = v;
+    btn.setAttribute("aria-expanded", v); document.documentElement.classList.toggle("drawer-open", v);
+    if (v) { shade.hidden = dr.hidden = false; requestAnimationFrame(() => { shade.classList.add("on"); dr.classList.add("on"); }); $(".dr-x", dr).focus(); }
+    else { shade.classList.remove("on"); dr.classList.remove("on"); setTimeout(() => { if (!open) shade.hidden = dr.hidden = true; }, 320); btn.focus({ preventScroll: true }); }
+  }
+  btn.addEventListener("click", () => toggle(!open));
+  shade.addEventListener("click", () => toggle(false));
+  $(".dr-x", dr).addEventListener("click", () => toggle(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && open) toggle(false); });
+  (mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place));
+  place();
 })();
 I18N.init();
 
