@@ -103,7 +103,7 @@ const sfx = (function () {
   while (L.length || S.length) { if (S.length) frames.push([S.shift(), "short"]); if (L.length) frames.push([L.shift(), "long"]); }
   track.innerHTML = frames.map(([id, k], i) => `<a class="frame f-${k}" href="/work" aria-label="Watch project ${pad(i + 1)} on the Work page"><img data-id="${id}" alt=""><span class="play"></span><span class="fn">${pad(i + 1)}</span></a>`).join("");
   /* Drive refuses bursts of thumbnail requests, so load one at a time and retry */
-  (async () => {
+  const loadFrames = async () => {
     for (const img of $$("img", track)) {
       for (let t = 0; t < 4; t++) {
         const ok = await new Promise(r => { img.onload = () => r(true); img.onerror = () => r(false); img.src = `https://drive.google.com/thumbnail?id=${img.dataset.id}&sz=w800${t ? "&r=" + t : ""}`; });
@@ -111,7 +111,11 @@ const sfx = (function () {
         await new Promise(r => setTimeout(r, 900 * (t + 1)));
       }
     }
-  })();
+  };
+  /* start only when the reel is about to come on screen, so it never slows the first view */
+  let started = false;
+  const near = () => { if (started) return; if (sec.getBoundingClientRect().top < innerHeight * 2.5) { started = true; removeEventListener("scroll", near); loadFrames(); } };
+  addEventListener("scroll", near, { passive: true }); near();
   const tc = $("#filmTc");
   let lastFrame = -1, ticking = false;
   function upd() {
@@ -505,6 +509,20 @@ const theme = {
   addEventListener("keydown", e => { if (e.key === "Escape" && open) toggle(false); });
   (mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place));
   place();
+})();
+/* ===== instant page changes: prerender a page when the visitor heads for its link ===== */
+(function () {
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+    const s = document.createElement("script"); s.type = "speculationrules";
+    s.textContent = JSON.stringify({ prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/*.pdf" } }, { not: { href_matches: "/assets/*" } }] }, eagerness: "moderate" }] });
+    document.head.appendChild(s); return;
+  }
+  const done = new Set();                                   // other browsers: prefetch on hover / touch
+  const pre = e => {
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.origin !== location.origin || a.pathname === location.pathname || /\.(pdf|jpg|png|webp)$/i.test(a.pathname) || done.has(a.pathname)) return;
+    done.add(a.pathname); const l = document.createElement("link"); l.rel = "prefetch"; l.href = a.pathname; document.head.appendChild(l);
+  };
+  document.addEventListener("pointerover", pre, { passive: true }); document.addEventListener("touchstart", pre, { passive: true });
 })();
 I18N.init();
 

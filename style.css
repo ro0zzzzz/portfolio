@@ -674,3 +674,4 @@ html[lang="bn"] .ph-hook{line-height:1.15}
   html.drawer-open{overflow:hidden}
   html.drawer-open #ask,html.drawer-open #collab{visibility:hidden}
 }
+html.seen #loader{display:none}

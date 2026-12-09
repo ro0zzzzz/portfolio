@@ -46,13 +46,15 @@ const pad = n => String(n).padStart(2, "0");
 
 /* ===== loader ===== */
 (function () {
-  const el = $("#loaderTime"), t0 = performance.now(), D = 900;
+  const el = $("#loaderTime"), t0 = performance.now(), D = 600;
   let done = false;
   const finish = () => {                                       // runs once, by animation frame or by the timer below
     if (done) return; done = true;
     $("#loader").classList.add("done");
+    try { sessionStorage.setItem("nr-seen", "1"); } catch (_) {}
     window.dispatchEvent(new Event("site-loaded"));
   };
+  if (document.documentElement.classList.contains("seen") || reduce) { finish(); return; }   // the REC intro plays once per visit
   setTimeout(finish, D + 400);                                 // frames pause in background tabs: never leave the loader stuck
   (function tick(now) {
     if (done) return;
