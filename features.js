@@ -103,7 +103,7 @@ const sfx = (function () {
   while (L.length || S.length) { if (S.length) frames.push([S.shift(), "short"]); if (L.length) frames.push([L.shift(), "long"]); }
   track.innerHTML = frames.map(([id, k], i) => `<a class="frame f-${k}" href="/work" aria-label="Watch project ${pad(i + 1)} on the Work page"><img data-id="${id}" alt=""><span class="play"></span><span class="fn">${pad(i + 1)}</span></a>`).join("");
   /* Drive refuses bursts of thumbnail requests, so load one at a time and retry */
-  (async () => {
+  const loadFrames = async () => {
     for (const img of $$("img", track)) {
       for (let t = 0; t < 4; t++) {
         const ok = await new Promise(r => { img.onload = () => r(true); img.onerror = () => r(false); img.src = `https://drive.google.com/thumbnail?id=${img.dataset.id}&sz=w800${t ? "&r=" + t : ""}`; });
@@ -111,7 +111,11 @@ const sfx = (function () {
         await new Promise(r => setTimeout(r, 900 * (t + 1)));
       }
     }
-  })();
+  };
+  /* start only when the reel is about to come on screen, so it never slows the first view */
+  let started = false;
+  const near = () => { if (started) return; if (sec.getBoundingClientRect().top < innerHeight * 2.5) { started = true; removeEventListener("scroll", near); loadFrames(); } };
+  addEventListener("scroll", near, { passive: true }); near();
   const tc = $("#filmTc");
   let lastFrame = -1, ticking = false;
   function upd() {
@@ -358,6 +362,7 @@ const I18N = (function () {
     "Free guides": "ফ্রি গাইড", "that win clients.": "যা ক্লায়েন্ট এনে দেয়।", "05 — Ebook": "05 — ই-বুক",
     "Bangla · 70 pages · Free": "বাংলা · ৭০ পৃষ্ঠা · ফ্রি", "← Ebook": "← ই-বুক", "Download PDF": "PDF ডাউনলোড", "Open PDF": "PDF খুলুন",
     "Ask Rahan": "রাহানকে জিজ্ঞেস করুন", "instant answers": "সাথে সাথে উত্তর",
+    "Menu": "মেনু", "Pages": "পেজ", "Settings": "সেটিংস", "Language": "ভাষা", "Theme": "থিম", "Sound": "সাউন্ড",
     "e.g. Dhaka Threads": "যেমন: ঢাকা থ্রেডস", "Type a question…": "প্রশ্ন লিখুন…", "What do you sell, and who buys it?": "আপনি কী বিক্রি করেন, আর কারা কেনে?"
   };
   const MONTHS = { January: "জানুয়ারি", February: "ফেব্রুয়ারি", March: "মার্চ", April: "এপ্রিল", May: "মে", June: "জুন", July: "জুলাই", August: "আগস্ট", September: "সেপ্টেম্বর", October: "অক্টোবর", November: "নভেম্বর", December: "ডিসেম্বর" };
@@ -460,6 +465,64 @@ const theme = {
   night.addEventListener("click", () => theme.set(!theme.night));
   addEventListener("langchange", paint); addEventListener("themechange", paint);
   dock.prepend(lang, night); paint();
+})();
+/* ===== phone sidebar: corner menu button opens a drawer with pages + settings ===== */
+(function () {
+  const nav = $("#nav"); if (!nav) return;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.id = "menuBtn"; btn.setAttribute("aria-label", "Menu"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "drawer");
+  btn.innerHTML = `<span aria-hidden="true"><i></i><i></i><i></i></span>`;
+  nav.appendChild(btn);
+  const shade = document.createElement("div"); shade.id = "drawerShade"; shade.hidden = true;
+  const dr = document.createElement("aside");
+  dr.id = "drawer"; dr.setAttribute("aria-label", "Menu"); dr.hidden = true;
+  const links = $$("#nav nav a").map(a => `<a href="${a.getAttribute("href")}"${a.getAttribute("aria-current") ? ' aria-current="page"' : ""} class="${a.classList.contains("nav-cta") ? "dr-cta" : ""}">${a.textContent}</a>`).join("");
+  dr.innerHTML = `
+    <header><b>nahidul islam rahan</b><button type="button" class="dr-x" aria-label="Close">✕</button></header>
+    <p class="dr-h">Pages</p>
+    <nav class="dr-links">${links}</nav>
+    <p class="dr-h">Settings</p>
+    <div class="dr-set">
+      <div class="dr-row" data-for="langBtn"><span>Language</span></div>
+      <div class="dr-row" data-for="nightBtn"><span>Theme</span></div>
+      <div class="dr-row" data-for="soundBtn"><span>Sound</span></div>
+    </div>`;
+  document.body.append(shade, dr);
+  const mq = matchMedia("(max-width:640px)");
+  const place = () => {                                   // buttons live in the drawer on phones, in the nav bar on bigger screens
+    ["langBtn", "nightBtn", "soundBtn"].forEach(id => {
+      const b = document.getElementById(id); if (!b) return;
+      if (mq.matches) $(`.dr-row[data-for="${id}"]`, dr).appendChild(b); else dock.appendChild(b);
+    });
+    if (!mq.matches) toggle(false);
+  };
+  let open = false;
+  function toggle(v) {
+    if (v === open) return; open = v;
+    btn.setAttribute("aria-expanded", v); document.documentElement.classList.toggle("drawer-open", v);
+    if (v) { shade.hidden = dr.hidden = false; requestAnimationFrame(() => { shade.classList.add("on"); dr.classList.add("on"); }); $(".dr-x", dr).focus(); }
+    else { shade.classList.remove("on"); dr.classList.remove("on"); setTimeout(() => { if (!open) shade.hidden = dr.hidden = true; }, 320); btn.focus({ preventScroll: true }); }
+  }
+  btn.addEventListener("click", () => toggle(!open));
+  shade.addEventListener("click", () => toggle(false));
+  $(".dr-x", dr).addEventListener("click", () => toggle(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && open) toggle(false); });
+  (mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place));
+  place();
+})();
+/* ===== instant page changes: prerender a page when the visitor heads for its link ===== */
+(function () {
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+    const s = document.createElement("script"); s.type = "speculationrules";
+    s.textContent = JSON.stringify({ prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/*.pdf" } }, { not: { href_matches: "/assets/*" } }] }, eagerness: "moderate" }] });
+    document.head.appendChild(s); return;
+  }
+  const done = new Set();                                   // other browsers: prefetch on hover / touch
+  const pre = e => {
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.origin !== location.origin || a.pathname === location.pathname || /\.(pdf|jpg|png|webp)$/i.test(a.pathname) || done.has(a.pathname)) return;
+    done.add(a.pathname); const l = document.createElement("link"); l.rel = "prefetch"; l.href = a.pathname; document.head.appendChild(l);
+  };
+  document.addEventListener("pointerover", pre, { passive: true }); document.addEventListener("touchstart", pre, { passive: true });
 })();
 I18N.init();
 

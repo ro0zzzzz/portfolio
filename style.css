@@ -638,3 +638,40 @@ html[lang="bn"] .ph-hook{line-height:1.15}
   .page > .sec:first-child,.hero{scroll-margin-top:120px}
 }
 @media (max-width:640px){.page > .sec:first-child{padding-top:calc(var(--sec) + 100px)}}
+
+/* ===== phone sidebar ===== */
+#menuBtn,#drawer,#drawerShade{display:none}
+@media (max-width:640px){
+  #nav{flex-wrap:nowrap;justify-content:space-between;border-radius:999px;padding:6px 6px 6px 18px}
+  #nav .nav-name{display:block;font-size:15px}
+  #nav nav,#dock.in-nav{display:none}
+  .page > .sec:first-child{padding-top:calc(var(--sec) + 56px)}
+  #menuBtn{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg)}
+  #menuBtn span{display:grid;gap:4px;width:18px}
+  #menuBtn i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .3s,opacity .2s}
+  .drawer-open #menuBtn i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .drawer-open #menuBtn i:nth-child(2){opacity:0}
+  .drawer-open #menuBtn i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  #drawerShade{display:block;position:fixed;inset:0;z-index:118;background:rgba(10,20,15,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}
+  #drawerShade.on{opacity:1}
+  #drawerShade[hidden],#drawer[hidden]{display:none}
+  #drawer{display:flex;flex-direction:column;position:fixed;z-index:119;top:0;right:0;bottom:0;width:min(320px,84vw);padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--ink);border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(10,20,15,.25);transform:translateX(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);overflow-y:auto;overscroll-behavior:contain}
+  #drawer.on{transform:none}
+  #drawer header{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  #drawer header b{font-size:16px;font-weight:600;letter-spacing:-.02em}
+  .dr-x{width:40px;height:40px;border-radius:50%;font-size:16px}
+  .dr-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+  .dr-h{font:500 12px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:16px 8px 8px}
+  html[lang="bn"] .dr-h{font-family:"Hind Siliguri",sans-serif;letter-spacing:.02em}
+  .dr-links{display:flex;flex-direction:column;gap:2px}
+  .dr-links a{padding:12px 12px;border-radius:14px;font-size:18px;font-weight:500;color:var(--body)}
+  .dr-links a[aria-current="page"]{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+  .dr-links a:active{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+  .dr-links .dr-cta{margin-top:8px;text-align:center;background:var(--ink);color:var(--bg)}
+  .dr-set{display:flex;flex-direction:column;gap:4px}
+  .dr-row{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 12px;border-radius:14px;font-size:16px;font-weight:500}
+  .dr-row .dock-btn,.dr-row #soundBtn{position:static;width:44px;height:44px;background:transparent;box-shadow:none;border:1px solid var(--line)}
+  html.drawer-open{overflow:hidden}
+  html.drawer-open #ask,html.drawer-open #collab{visibility:hidden}
+}
+html.seen #loader{display:none}
