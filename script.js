@@ -24,6 +24,8 @@ const CONTENT = {
   whatsapp: "8801871554448",
   waText: "Hi Nahidul, I found your portfolio and want to work together.",
   collabLabel: "let’s collab",
+  /* availability badge: change "slots" each month (0 = fully booked) */
+  availability: { slots: 2 },
   socials: [
     ["Facebook", "https://www.facebook.com/ro0zzzzz", "M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"],
     ["Instagram", "https://www.instagram.com/ro0zzzzz/", "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.8a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"],

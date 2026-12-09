@@ -6,6 +6,7 @@
 <title>Nahidul Islam Rahan — Digital Marketer &amp; Video Editor</title>
 <meta name="description" content="Ads people actually stop for. Meta &amp; Google Ads, video editing, motion and design by Nahidul Islam Rahan that turn attention into customers.">
 <meta name="theme-color" content="#EEE5D4">
+<script>try{if(localStorage.getItem("nr-theme")==="night")document.documentElement.classList.add("night");if(localStorage.getItem("nr-lang")==="bn")document.documentElement.lang="bn"}catch(e){}</script>
 <link rel="canonical" href="https://nahidulislamrahan.vercel.app/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -93,6 +94,33 @@
     <ol class="services" id="services-list"></ol>
   </section>
 
+  <section class="reel-sec" id="reel" aria-label="Showreel">
+    <div class="reel-sticky">
+      <header class="reel-head">
+        <p class="label">Showreel · scroll to roll</p>
+        <h2 class="split"><span data-split>Scroll down.</span> <span data-split>Roll the reel.</span></h2>
+      </header>
+      <div class="film"><div class="film-track" id="filmTrack"></div></div>
+      <p class="film-tc"><span class="rec">● PLAY</span> <span id="filmTc">00:00:00:00</span> <span class="film-hint">tap a frame to watch</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="hooklab">
+    <header class="sec-head">
+      <p class="label">Ad Hook Lab · try it free</p>
+      <h2 class="split"><span data-split>Your ad.</span> <span data-split>First 3 seconds.</span></h2>
+      <p class="sec-sub">Type your business, pick what you sell, and get three scroll-stopping hooks I’d test first.</p>
+    </header>
+    <form class="lab" id="lab" novalidate>
+      <div class="lab-in">
+        <label class="lab-name">Business name<input name="biz" autocomplete="organization" maxlength="40" placeholder="e.g. Dhaka Threads"></label>
+        <fieldset class="brief-q"><legend>What do you sell?</legend><div class="chips" id="labType"></div></fieldset>
+        <button class="btn btn-dark" type="submit">Write my hooks →</button>
+      </div>
+      <div class="lab-out" id="labOut" aria-live="polite"></div>
+    </form>
+  </section>
+
   <section class="sec home-work">
     <header class="sec-head sec-head-row">
       <div><p class="label">Selected work</p>
@@ -134,5 +162,6 @@
 </div>
 
 <script src="script.js"></script>
+<script src="features.js"></script>
 </body>
 </html>
