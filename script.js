@@ -61,6 +61,14 @@ const pad = n => String(n).padStart(2, "0");
   })(t0);
 })();
 
+/* ===== tab title: "still recording" while the visitor is on another tab ===== */
+(function () {
+  const real = document.title;
+  document.addEventListener("visibilitychange", () => {
+    document.title = document.hidden ? "● Still recording… come back" : real;
+  });
+})();
+
 /* ===== split headings into hoverable letters ===== */
 $$("[data-split]").forEach(el => {
   const t = el.textContent;
@@ -74,6 +82,48 @@ set("#tagline", e => e.textContent = CONTENT.tagline);
 set("#idRole", e => e.textContent = CONTENT.role);
 set("#idMeta", e => e.textContent = CONTENT.idMeta);
 set("#strapText", e => e.textContent = CONTENT.strapText.repeat(6));
+/* ===== quick project brief → WhatsApp / email ===== */
+(function () {
+  const form = $("#brief"); if (!form) return;
+  const OPTS = {
+    services: ["Meta Ads", "Google Ads", "Video Editing", "Motion Graphics", "Graphic Design", "SEO"],
+    budget: ["Under $200", "$200–$500", "$500–$1,000", "$1,000+", "Not sure yet"],
+    when: ["ASAP", "This month", "Next month", "Just exploring"]
+  };
+  $$(".brief-q", form).forEach(fs => {
+    const q = fs.dataset.q, multi = fs.hasAttribute("data-multi");
+    $(".chips", fs).innerHTML = OPTS[q].map(o => `<button type="button" class="chip" aria-pressed="false">${o}</button>`).join("");
+    fs.addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      const on = b.getAttribute("aria-pressed") !== "true";
+      if (!multi) $$(".chip", fs).forEach(c => c.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", String(on));
+      if (q === "services") $("#briefErr").hidden = true;
+    });
+  });
+  const picked = q => $$(`[data-q="${q}"] .chip[aria-pressed="true"]`, form).map(b => b.textContent);
+  const message = () => {
+    const el = n => form.elements.namedItem(n), name = el("name").value.trim(), about = el("about").value.trim();
+    return [
+      `Hi Nahidul, I filled in the brief on your portfolio.`,
+      name && `Name: ${name}`,
+      `Need: ${picked("services").join(", ")}`,
+      picked("budget").length && `Budget: ${picked("budget")[0]}`,
+      picked("when").length && `Timeline: ${picked("when")[0]}`,
+      about && `About my business: ${about}`
+    ].filter(Boolean).join("\n");
+  };
+  const ok = () => { const good = picked("services").length > 0; $("#briefErr").hidden = good; if (!good) $(".brief-q .chip", form).focus(); return good; };
+  form.addEventListener("submit", e => {
+    e.preventDefault(); if (!ok()) return;
+    window.open(`https://wa.me/${CONTENT.whatsapp}?text=${encodeURIComponent(message())}`, "_blank", "noopener");
+  });
+  $("#briefMail").addEventListener("click", e => {
+    e.preventDefault(); if (!ok()) return;
+    location.href = `mailto:${CONTENT.email}?subject=${encodeURIComponent("Project brief from your portfolio")}&body=${encodeURIComponent(message())}`;
+  });
+})();
+
 /* home: services + work teaser */
 const SERVICES = [
   ["Meta Ads", "Facebook and Instagram campaigns aimed at buyers, not likes. Targeting, creative and testing in one place."],

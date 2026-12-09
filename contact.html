@@ -6,6 +6,24 @@
 <title>Let’s talk — Nahidul Islam Rahan</title>
 <meta name="description" content="Contact Nahidul Islam Rahan by email or WhatsApp.">
 <meta name="theme-color" content="#EEE5D4">
+<link rel="canonical" href="https://nahidulislamrahan.vercel.app/contact">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nahidul Islam Rahan">
+<meta property="og:title" content="Let’s talk — Nahidul Islam Rahan">
+<meta property="og:description" content="Contact Nahidul Islam Rahan by email or WhatsApp.">
+<meta property="og:url" content="https://nahidulislamrahan.vercel.app/contact">
+<meta property="og:image" content="https://nahidulislamrahan.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nahidul Islam Rahan, digital marketer and video editor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Let’s talk — Nahidul Islam Rahan">
+<meta name="twitter:description" content="Contact Nahidul Islam Rahan by email or WhatsApp.">
+<meta name="twitter:image" content="https://nahidulislamrahan.vercel.app/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,6 +59,35 @@
       </div>
       <ul class="socials" id="socials"></ul>
     </div>
+
+    <form class="brief" id="brief" novalidate>
+      <p class="label">Quick brief · 30 seconds</p>
+      <h3 class="brief-h">Tell me what you need. I’ll take it from there.</h3>
+
+      <fieldset class="brief-q" data-q="services" data-multi>
+        <legend>1. What do you need? <small>Pick one or more</small></legend>
+        <div class="chips"></div>
+      </fieldset>
+      <fieldset class="brief-q" data-q="budget">
+        <legend>2. Budget</legend>
+        <div class="chips"></div>
+      </fieldset>
+      <fieldset class="brief-q" data-q="when">
+        <legend>3. When do you need it?</legend>
+        <div class="chips"></div>
+      </fieldset>
+
+      <div class="brief-fields">
+        <label>Your name <small>(optional)</small><input type="text" name="name" autocomplete="name" maxlength="80"></label>
+        <label>About your business <small>(optional)</small><textarea name="about" rows="3" maxlength="600" placeholder="What do you sell, and who buys it?"></textarea></label>
+      </div>
+
+      <p class="brief-err" id="briefErr" role="alert" hidden>Pick at least one thing you need.</p>
+      <div class="brief-send">
+        <button type="submit" class="btn btn-accent">Send brief on WhatsApp →</button>
+        <a href="#" id="briefMail">or send it by email</a>
+      </div>
+    </form>
     <footer class="foot"><span id="year"></span> Nahidul Islam Rahan. Goo button by exteestudio (MIT).</footer>
   </section>
 
