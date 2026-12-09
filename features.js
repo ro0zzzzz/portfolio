@@ -418,7 +418,8 @@ const I18N = (function () {
   return { set, init() {
     const q = new URLSearchParams(location.search).get("lang");    // ?lang=bn makes a shareable Bangla link
     if (q === "bn" || q === "en") localStorage.setItem("nr-lang", q);
-    if (localStorage.getItem("nr-lang") === "bn") set("bn"); else document.documentElement.lang = "en";
+    if (localStorage.getItem("nr-lang") === "bn") set("bn");
+    else if (document.documentElement.lang !== "en") { document.documentElement.lang = "en"; dispatchEvent(new Event("langchange")); }   // the head script may have guessed bn: repaint the switch
   } };
 })();
 

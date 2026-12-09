@@ -45,6 +45,12 @@ const waUrl = `https://wa.me/${CONTENT.whatsapp}?text=${encodeURIComponent(CONTE
 const pad = n => String(n).padStart(2, "0");
 
 /* ===== loader ===== */
+/* onSiteLoaded(fn): run fn once the intro is over. On repeat visits the intro is skipped and "site-loaded" used to fire
+   before anything listened for it, so the ID card and the 3D collab button never started. Late callers now run anyway.
+   A page the browser prerenders waits until the visitor actually opens it. */
+let siteLoaded = false;
+const whenActive = fn => document.prerendering ? document.addEventListener("prerenderingchange", () => fn(), { once: true }) : fn();
+const onSiteLoaded = fn => siteLoaded ? setTimeout(() => whenActive(fn), 0) : addEventListener("site-loaded", () => whenActive(fn), { once: true });
 (function () {
   const el = $("#loaderTime"), t0 = performance.now(), D = 600;
   let done = false;
@@ -52,6 +58,7 @@ const pad = n => String(n).padStart(2, "0");
     if (done) return; done = true;
     $("#loader").classList.add("done");
     try { sessionStorage.setItem("nr-seen", "1"); } catch (_) {}
+    siteLoaded = true;
     window.dispatchEvent(new Event("site-loaded"));
   };
   if (document.documentElement.classList.contains("seen") || reduce) { finish(); return; }   // the REC intro plays once per visit
@@ -371,7 +378,8 @@ if (fine && !reduce) {
   card.addEventListener("pointerup", up); card.addEventListener("pointercancel", up);
   addEventListener("resize", () => { size(); if (reduce) init(); });
   init();
-  addEventListener("site-loaded", () => { if (!started) { started = true; go(); } });
+  onSiteLoaded(() => { if (!started) { started = true; go(); } });
+  addEventListener("pageshow", e => { if (e.persisted) { size(); go(); } });   // back/forward cache: re-measure and settle the card
 })();
 
 /* ===== superhero mask reveal ===== */
@@ -443,8 +451,9 @@ if (fine && !reduce) {
     ["pointermove", "scroll", "touchstart", "keydown"].forEach(t => removeEventListener(t, kick));
     (window.requestIdleCallback || (f => setTimeout(f, 300)))(start, { timeout: 1500 });
   };
-  addEventListener("site-loaded", () => {
+  onSiteLoaded(() => {
     setTimeout(() => ["pointermove", "scroll", "touchstart", "keydown"].forEach(t => addEventListener(t, kick, { passive: true })), 1200);
     setTimeout(kick, 4000);
-  }, { once: true });
+  });
+  addEventListener("pageshow", e => { if (e.persisted && fr.isConnected && begun) send({ t: "layout" }); });   // back/forward cache: re-place the link
 })();

@@ -675,3 +675,16 @@ html[lang="bn"] .ph-hook{line-height:1.15}
   html.drawer-open #ask,html.drawer-open #collab{visibility:hidden}
 }
 html.seen #loader{display:none}
+
+/* ===== fixes: night mode, Bangla, About label ===== */
+/* cream buttons used var(--ink) for text, which is also cream at night: keep their text dark green */
+:is(html.night,html[data-scene]) :is(.row button,.lightbox button){background:#EEE5D4;color:#1D4A35}
+:is(html.night,html[data-scene]) .row button:hover{background:var(--accent);color:#EEE5D4}
+/* mono labels have no Bangla glyphs: use the Bangla font when they are translated */
+html[lang="bn"] :is(.foot,.row span,.rail-bar h3,.book-meta,.dr-h){font-family:"Hind Siliguri",Geist,sans-serif;letter-spacing:.02em}
+/* the ebook title stays English in Bangla mode, so keep its Anton look */
+html[lang="bn"] :is(.reader-title,.book-info h3,.ebook-band h3){font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0;line-height:1}
+/* About: "HOVER THE PHOTO" a bit larger */
+.reveal-col .grab{font-size:15px;margin-top:18px}
+html[lang="bn"] .reveal-col .grab{font-size:17px}
+@media (max-width:520px){.reveal-col .grab{font-size:14px}html[lang="bn"] .reveal-col .grab{font-size:16px}}
