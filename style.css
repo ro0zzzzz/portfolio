@@ -540,3 +540,85 @@ body.leaving main{opacity:0;transform:translateY(-8px);transition:opacity .18s,t
   .ask-panel{right:-4px}
 }
 @media (prefers-reduced-motion:reduce){i.live::after,#soundBtn .eq i,.phone,.ask-panel{animation:none!important}}
+
+/* ===== dock (language / night / sound) ===== */
+#dock{position:fixed;z-index:65;left:16px;bottom:16px;display:flex;gap:8px}
+#dock #soundBtn{position:static}
+.dock-btn{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:999px;background:rgba(238,229,212,.82);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(29,74,53,.1);color:var(--ink);font:600 14px "Hind Siliguri",Geist,sans-serif;transition:border-color .2s,transform .2s,background .4s}
+.dock-btn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.dock-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nightBtn[aria-pressed="false"] svg{fill:currentColor;stroke:none}
+@media (max-width:520px){#dock{left:12px;bottom:12px;flex-direction:column}}
+
+/* ===== themes: night edit mode + scroll scenes ===== */
+html.night,html[data-scene="dark"]{--bg:#0E1813;--ink:#EEE5D4;--body:#A8B9AE;--paper:#15241C;--line:rgba(238,229,212,.16)}
+html[data-scene="green"]{--bg:#1D4A35;--ink:#EEE5D4;--body:#CFDCD2;--paper:#245840;--line:rgba(238,229,212,.24);--panel:#143525}
+html.night{--panel:#1D4A35}
+body{transition:background-color .7s ease,color .7s ease}
+:is(html.night,html[data-scene]) :is(#nav .nav-cta,.btn-dark,.btn-line:hover,.strip,.arrows button:hover,.pills li:hover,.btn-accent:hover,.btn-ghost:hover,.chip[aria-pressed="true"],.phone,.ask-btn,.ask-panel header,.msg.me){color:var(--bg)}
+@media (hover:hover){:is(html.night,html[data-scene]) .services li:hover{color:var(--bg)}:is(html.night,html[data-scene]) .services li:hover p{color:var(--bg);opacity:.8}}
+:is(html.night,html[data-scene]) #nav{background:color-mix(in srgb,var(--bg) 78%,transparent)}
+:is(html.night,html[data-scene]) :is(.dock-btn,#soundBtn){background:color-mix(in srgb,var(--bg) 82%,transparent)}
+:is(html.night,html[data-scene]) :is(.brief,.lab){background:rgba(255,255,255,.04)}
+:is(html.night,html[data-scene]) :is(.brief-fields input,.brief-fields textarea,.lab-name input,.ask-form input){background:rgba(255,255,255,.06);color:var(--ink)}
+:is(html.night,html[data-scene]) :is(.msg.bot,.ask-quick .chip){background:var(--paper);color:var(--ink)}
+:is(html.night,html[data-scene]) .ph-cta{background:var(--bg);color:var(--ink)}
+:is(html.night,html[data-scene]) .ph-cta:hover{background:var(--accent);color:#EEE5D4}
+:is(html.night,html[data-scene]) .ph-av{color:#EEE5D4}
+:is(html.night,html[data-scene]) .ask-x{color:var(--bg)}
+html.night #loader{background:#0E1813;color:#EEE5D4}
+html.night .ebook-band,html.night .contact-card{background:#15241C}
+html.night body::after{opacity:.05}
+html.night #cursor .halo{background:rgba(238,229,212,.08)}
+html.night .reveal{background:#22352B}
+
+/* ===== Bangla ===== */
+html[lang="bn"] body{font-family:"Hind Siliguri",Geist,system-ui,sans-serif}
+html[lang="bn"] :is(h1,h2,.brief-h,.ph-hook,.egg h2){font-family:"Anek Bangla",Anton,Impact,sans-serif;font-weight:700;text-transform:none;letter-spacing:0;line-height:1.08}
+html[lang="bn"] h1 .line{font-size:.86em}
+html[lang="bn"] h2 .i18n-bn{padding-bottom:.06em}
+html[lang="bn"] :is(.label,.grab,.film-hint,.ph-angle,.id-role){font-family:"Hind Siliguri",Geist,sans-serif;letter-spacing:.02em}
+html[lang="bn"] .ph-hook{line-height:1.15}
+
+/* ===== hover preview ===== */
+.vcard.pv img,.frame.pv img{animation:kenburns 5s ease-in-out infinite alternate}
+@keyframes kenburns{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.22) translate(-4%,-3%)}}
+.vcard.pv::after,.frame.pv::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px),linear-gradient(100deg,transparent 30%,rgba(255,200,150,.25) 45%,transparent 60%);background-size:auto,250% 100%;animation:leak 2.4s linear infinite}
+@keyframes leak{from{background-position:0 0,120% 0}to{background-position:0 0,-120% 0}}
+.pv-tc{position:absolute;right:10px;bottom:10px;z-index:3;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font:500 11px "Geist Mono",monospace;letter-spacing:.04em;pointer-events:none}
+.pv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
+.vcard.pv .play,.frame.pv .play{opacity:0;transform:scale(.6)}
+@media (prefers-reduced-motion:reduce){.vcard.pv img,.frame.pv img,.vcard.pv::after,.frame.pv::after{animation:none}}
+
+/* ===== PLAY / VIEW cursor ===== */
+#cursor .ring::after{content:"";position:absolute;inset:0;display:grid;place-items:center;font:600 13px "Geist Mono",monospace;letter-spacing:.06em;color:#EEE5D4;opacity:0;transition:opacity .2s}
+#cursor.play .ring,#cursor.view .ring{width:96px;height:96px;margin:-48px;background:var(--accent);border-color:var(--accent);box-shadow:0 10px 30px rgba(242,70,46,.35)}
+#cursor.play .ring::after{content:"▶ PLAY";opacity:1}
+#cursor.view .ring::after{content:"⤢ VIEW";opacity:1}
+#cursor.play .dot,#cursor.view .dot,#cursor.play .halo,#cursor.view .halo{opacity:0}
+.has-cursor .vcard,.has-cursor .frame{cursor:none}
+
+/* ===== easter egg ===== */
+.egg{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:#0b0b0b;color:#EEE5D4;animation:eggIn .25s ease-out}
+.egg::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);animation:flicker .12s steps(2) infinite}
+.egg::after{content:"";position:absolute;inset:16px;border:2px solid rgba(238,229,212,.25);border-radius:14px;pointer-events:none}
+@keyframes eggIn{from{opacity:0}}
+@keyframes flicker{50%{opacity:.6}}
+.egg-leader{position:absolute;width:min(56vmin,340px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:3px solid rgba(238,229,212,.6);background:conic-gradient(rgba(238,229,212,.18) 0 var(--sw,0%),transparent 0);animation:sweep .42s linear infinite}
+@property --sw{syntax:"<percentage>";inherits:false;initial-value:0%}
+@keyframes sweep{to{--sw:100%}}
+.egg-leader::before,.egg-leader::after{content:"";position:absolute;background:rgba(238,229,212,.5)}
+.egg-leader::before{left:50%;top:-20%;bottom:-20%;width:2px}
+.egg-leader::after{top:50%;left:-20%;right:-20%;height:2px}
+.egg-leader span{font:400 clamp(90px,24vmin,180px)/1 Anton,sans-serif}
+.egg-card{position:relative;max-width:640px;text-align:center;opacity:0;transform:scale(.94);transition:opacity .4s,transform .4s}
+.egg.rolling .egg-leader{display:none}
+.egg.rolling .egg-card{opacity:1;transform:none}
+.egg-rec{font:500 15px "Geist Mono",monospace;color:var(--accent);letter-spacing:.08em;margin-bottom:18px}
+.egg-rec span{color:rgba(238,229,212,.6);margin-left:10px}
+.egg h2{font-size:clamp(40px,7vw,84px);margin-bottom:16px}
+.egg-card>p:not(.egg-rec){font-size:clamp(17px,2vw,21px);color:rgba(238,229,212,.82);margin-bottom:28px}
+.egg-act{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.egg .btn-ghost{border-color:#EEE5D4;color:#EEE5D4}
+.egg .btn-ghost:hover{background:#EEE5D4;color:#0b0b0b}
+.egg.bye{opacity:0;transition:opacity .3s}
