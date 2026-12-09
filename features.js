@@ -21,7 +21,7 @@ if (availText) {
 /* ===== bottom-left dock: language, night mode, sound ===== */
 const dock = document.createElement("div");
 dock.id = "dock";
-document.body.appendChild(dock);
+{ const n = $("#nav"); if (n) { dock.classList.add("in-nav"); n.appendChild(dock); } else document.body.appendChild(dock); }
 
 /* ===== sound design (Web Audio, no files; off until the visitor turns it on) ===== */
 const sfx = (function () {
