@@ -152,7 +152,7 @@ h2 [data-split]{display:inline-block}
 #collab{position:fixed;z-index:60;left:calc(50% - min(340px,50vw));bottom:-200px;width:min(680px,100vw);height:560px;pointer-events:none}
 #collabFrame{width:100%;height:100%;border:0;background:transparent;opacity:0;transition:opacity .5s;-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 68%,transparent);mask-image:radial-gradient(closest-side at 50% 50%,#000 68%,transparent)}
 #collab.live #collabFrame{opacity:1}
-.collab-pill{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));translate:-50% 0;display:grid;place-items:center;padding:15px 34px;border-radius:999px;pointer-events:auto;font-weight:600;font-size:16px;color:var(--cream);white-space:nowrap;background:radial-gradient(120% 140% at 30% 0%,#2f6a4e,#1D4A35 55%,#143525);box-shadow:0 12px 30px rgba(29,74,53,.35),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.5);transition:transform .25s}
+.collab-pill{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));translate:-50% 0;display:grid;place-items:center;padding:15px 34px;border-radius:999px;pointer-events:auto;font-weight:600;font-size:16px;color:var(--cream);white-space:nowrap;background:radial-gradient(120% 140% at 30% 0%,#FF7A5F,#F2462E 55%,#C9321C);box-shadow:0 12px 30px rgba(242,70,46,.35),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.5);transition:transform .25s}
 .collab-pill:hover{transform:scale(1.05)}
 #collab.live .collab-pill{position:absolute;left:var(--cx,50%);top:var(--cy,auto);bottom:var(--cb,auto);width:var(--cw2,auto);height:var(--ch2,auto);opacity:0}
 
@@ -732,14 +732,3 @@ html[lang="bn"] .bp-t{font-weight:600}
 @media (max-width:420px){.btn.btn-pro{gap:10px}.bp-ic{width:36px;height:36px}.bp-ar{width:38px;height:36px}.bp-t{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.bp-ic,.btn-pro,.bp-ar svg{transition:none}.btn-pro:hover .bp-ic{transform:none}}
 
-/* ===== chrome hero name, in the brand colours; a glint follows the pointer ===== */
-.hero h1 :is(.ch,.i18n-bn){
-  background-image:
-    radial-gradient(circle at var(--gx,-999px) var(--gy,-999px),color-mix(in srgb,var(--bg) 75%,transparent) 0,color-mix(in srgb,var(--bg) 22%,transparent) .35em,transparent .8em),
-    linear-gradient(180deg,color-mix(in srgb,var(--ink) 62%,var(--bg)) 0%,var(--ink) 30%,color-mix(in srgb,var(--ink) 72%,#000) 49%,color-mix(in srgb,var(--accent) 55%,var(--ink)) 50.5%,color-mix(in srgb,var(--ink) 55%,var(--bg)) 52.5%,var(--ink) 72%,color-mix(in srgb,var(--ink) 80%,#000) 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.hero h1 .i18n-bn{padding-bottom:.08em}
-.hero h1 .ch:hover{background-image:
-    radial-gradient(circle at var(--gx,-999px) var(--gy,-999px),rgba(255,236,220,.75) 0,rgba(255,236,220,.22) .35em,transparent .8em),
-    linear-gradient(180deg,#FF8A6E 0%,var(--accent) 30%,#9E2614 49%,#FFD2C4 52%,var(--accent) 72%,#B92D19 100%)}
-@media (forced-colors:active){.hero h1 :is(.ch,.i18n-bn){-webkit-text-fill-color:CanvasText;background:none}}

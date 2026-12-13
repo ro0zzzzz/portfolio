@@ -654,19 +654,3 @@ if (fine && !reduce) $$(".btn-pro").forEach(b => {
     b.style.setProperty("--sx", (e.clientX - r.left) + "px"); b.style.setProperty("--sy", (e.clientY - r.top) + "px");
   }, { passive: true });
 });
-
-/* ===================================================================
-   Chrome hero name: a liquid glint follows the pointer across the letters
-   =================================================================== */
-(function () {
-  const h = $(".hero h1"); if (!h || !fine || reduce) return;
-  let parts = [], rects = [], px = 0, py = 0, queued = false;
-  const measure = () => { parts = $$(".ch", h); if (!parts.length) parts = $$(".line", h); rects = parts.map(p => p.getBoundingClientRect()); };
-  const paint = () => {
-    queued = false;
-    parts.forEach((p, i) => { const r = rects[i]; p.style.setProperty("--gx", (px - r.left) + "px"); p.style.setProperty("--gy", (py - r.top) + "px"); });
-  };
-  h.addEventListener("pointerenter", () => { measure(); h.classList.add("glint"); });
-  h.addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
-  h.addEventListener("pointerleave", () => { h.classList.remove("glint"); parts.forEach(p => { p.style.removeProperty("--gx"); p.style.removeProperty("--gy"); }); });
-})();
