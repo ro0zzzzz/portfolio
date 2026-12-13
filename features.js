@@ -358,7 +358,7 @@ const I18N = (function () {
     "Under $200": "$200-এর কম", "Not sure yet": "এখনো ঠিক করিনি", "3. When do you need it?": "৩. কবে লাগবে?",
     "ASAP": "যত দ্রুত সম্ভব", "This month": "এই মাসে", "Next month": "আগামী মাসে", "Just exploring": "শুধু দেখছি",
     "Your name": "আপনার নাম", "(optional)": "(ঐচ্ছিক)", "About your business": "আপনার ব্যবসা সম্পর্কে",
-    "Pick at least one thing you need.": "অন্তত একটা জিনিস বাছুন।", "Send brief on WhatsApp →": "WhatsApp-এ ব্রিফ পাঠান →", "or send it by email": "অথবা ইমেইলে পাঠান",
+    "Pick at least one thing you need.": "অন্তত একটা জিনিস বাছুন।", "Send brief on WhatsApp →": "WhatsApp-এ ব্রিফ পাঠান →", "Send brief on WhatsApp": "WhatsApp-এ ব্রিফ পাঠান", "or send it by email": "অথবা ইমেইলে পাঠান",
     "Free guides": "ফ্রি গাইড", "that win clients.": "যা ক্লায়েন্ট এনে দেয়।", "05 — Ebook": "05 — ই-বুক",
     "Bangla · 70 pages · Free": "বাংলা · ৭০ পৃষ্ঠা · ফ্রি", "← Ebook": "← ই-বুক", "Download PDF": "PDF ডাউনলোড", "Open PDF": "PDF খুলুন",
     "Ask Rahan": "রাহানকে জিজ্ঞেস করুন", "instant answers": "সাথে সাথে উত্তর",
@@ -612,4 +612,61 @@ I18N.init();
     name.addEventListener("contextmenu", e => e.preventDefault());
   }
   window.rollTake = show;
+})();
+
+/* ===================================================================
+   Sliding glass pill behind the menu links (nav bar + phone drawer)
+   =================================================================== */
+(function () {
+  function slider(box, sel) {
+    if (!box) return;
+    const pill = document.createElement("i");
+    pill.className = "nav-pill"; pill.setAttribute("aria-hidden", "true");
+    box.prepend(pill); box.classList.add("has-pill");
+    const links = () => $$(sel, box), home = () => links().find(a => a.getAttribute("aria-current") === "page");
+    const to = (a, snap) => {
+      if (!a || !a.offsetWidth) { pill.classList.remove("on"); return; }
+      if (snap) pill.classList.add("snap");
+      pill.style.cssText = `--x:${a.offsetLeft}px;--y:${a.offsetTop}px;--w:${a.offsetWidth}px;--h:${a.offsetHeight}px`;
+      pill.classList.add("on");
+      if (snap) { void pill.offsetWidth; pill.classList.remove("snap"); }
+    };
+    box.addEventListener("pointerover", e => { const a = e.target.closest(sel); if (a && box.contains(a)) to(a); });
+    box.addEventListener("focusin", e => { const a = e.target.closest(sel); if (a) to(a); });
+    box.addEventListener("pointerleave", () => to(home()));
+    box.addEventListener("focusout", e => { if (!box.contains(e.relatedTarget)) to(home()); });
+    const reset = () => requestAnimationFrame(() => to(home(), true));
+    reset(); addEventListener("resize", reset); addEventListener("langchange", reset);
+    if (document.fonts) document.fonts.ready.then(reset);
+    return reset;
+  }
+  slider($("#nav nav"), "a:not(.nav-cta)");
+  const dr = $("#drawer .dr-links"), again = slider(dr, "a:not(.dr-cta)");
+  if (again) new MutationObserver(() => { if (!$("#drawer").hidden) again(); }).observe($("#drawer"), { attributes: true, attributeFilter: ["class"] });
+})();
+
+/* ===================================================================
+   Glass CTA buttons: a soft light follows the pointer
+   =================================================================== */
+if (fine && !reduce) $$(".btn-pro").forEach(b => {
+  b.addEventListener("pointermove", e => {
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--sx", (e.clientX - r.left) + "px"); b.style.setProperty("--sy", (e.clientY - r.top) + "px");
+  }, { passive: true });
+});
+
+/* ===================================================================
+   Chrome hero name: a liquid glint follows the pointer across the letters
+   =================================================================== */
+(function () {
+  const h = $(".hero h1"); if (!h || !fine || reduce) return;
+  let parts = [], rects = [], px = 0, py = 0, queued = false;
+  const measure = () => { parts = $$(".ch", h); if (!parts.length) parts = $$(".line", h); rects = parts.map(p => p.getBoundingClientRect()); };
+  const paint = () => {
+    queued = false;
+    parts.forEach((p, i) => { const r = rects[i]; p.style.setProperty("--gx", (px - r.left) + "px"); p.style.setProperty("--gy", (py - r.top) + "px"); });
+  };
+  h.addEventListener("pointerenter", () => { measure(); h.classList.add("glint"); });
+  h.addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+  h.addEventListener("pointerleave", () => { h.classList.remove("glint"); parts.forEach(p => { p.style.removeProperty("--gx"); p.style.removeProperty("--gy"); }); });
 })();
