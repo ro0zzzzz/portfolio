@@ -409,6 +409,8 @@ if (fine && !reduce) {
   pill.textContent = CONTENT.collabLabel;
   const q = new URLSearchParams(location.search).get("3d");      // ?3d=1 forces the 3D button, ?3d=0 turns it off
   try { localStorage.removeItem("collab-slow"); sessionStorage.removeItem("collab-slow"); } catch (_) {}
+  /* Every device gets the WebGL button. Its shaders build in the background (no page freeze), phones render it
+     at 1x, it stops drawing when idle, and a machine too slow to keep up falls back to the light CSS pill. */
   if (q === "0" || (reduce && q !== "1")) return;               // desktop and mobile both get the 3D button
   const send = m => fr.contentWindow && fr.contentWindow.postMessage(Object.assign({ venom: "ptr" }, m), "*");
   const rel = e => { const b = fr.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top, pt: e.pointerType || "mouse" }; };
@@ -426,7 +428,8 @@ if (fine && !reduce) {
     }, 2500);
   }
   const start = () => {
-    fr.hidden = false; fr.src = "collab/venom.html?label=" + encodeURIComponent(CONTENT.collabLabel);
+    fr.setAttribute("sandbox", "allow-scripts");                // own origin: the browser can run it in a separate process
+    fr.hidden = false; fr.src = "/collab/venom.html?label=" + encodeURIComponent(CONTENT.collabLabel);
     const bail = setTimeout(() => fr.remove(), 15000);          // never loaded: keep the CSS pill
     addEventListener("message", e => {
       if (e.source !== fr.contentWindow || !e.data || !e.data.venom) return;
